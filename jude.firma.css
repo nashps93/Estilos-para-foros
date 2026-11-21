@@ -1,0 +1,449 @@
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&family=Rock+Salt&display=swap');
+
+.jude-janus{
+  --white:#eeeae5;
+  --purple:#5b3f73;
+  --purple2:#80609b;
+  --black:#070707;
+
+  position:relative;
+  width:300px;
+  height:280px;
+  margin:auto;
+  overflow:hidden;
+  background:var(--black);
+  color:var(--white);
+  isolation:isolate;
+}
+
+.jude-janus span{
+  background:none !important;
+  text-shadow:none;
+}
+
+
+/* GIF */
+
+.jj-gif{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 18%;
+  filter:brightness(.88) contrast(1.05) saturate(.9);
+  transform:scale(1.01);
+  transition:filter .7s ease, transform .8s ease;
+}
+
+
+/* FOTO PARTIDA */
+
+.jj-door{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  z-index:2;
+  overflow:hidden;
+  transition:transform .8s cubic-bezier(.76,0,.24,1);
+}
+
+.jj-left{
+  left:0;
+  transform-origin:left center;
+}
+
+.jj-right{
+  right:0;
+  transform-origin:right center;
+}
+
+.jj-door img{
+  position:absolute;
+  top:0;
+  width:300px;
+  height:280px;
+  object-fit:cover;
+  object-position:center 18%;
+  filter:brightness(.96) contrast(1.03) saturate(.92);
+}
+
+.jj-left img{
+  left:0;
+}
+
+.jj-right img{
+  left:-150px;
+}
+
+
+/* GRIETA */
+
+.jj-rift{
+  position:absolute;
+  z-index:4;
+  top:18px;
+  bottom:18px;
+  left:50%;
+  width:2px;
+
+  transform:translateX(-50%);
+
+  background:
+    linear-gradient(
+      transparent,
+      rgba(128,96,155,.25),
+      var(--purple),
+      rgba(128,96,155,.25),
+      transparent
+    );
+
+  box-shadow:
+    0 0 8px rgba(91,63,115,.35),
+    0 0 18px rgba(91,63,115,.18);
+
+  pointer-events:none;
+}
+
+.jj-rift:before{
+  content:"";
+  position:absolute;
+  inset:-8px -18px;
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(91,63,115,.22),
+      transparent 70%
+    );
+
+  filter:blur(6px);
+}
+
+
+/* tono */
+
+.jj-tone{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  pointer-events:none;
+
+  background:
+    linear-gradient(
+      0deg,
+      rgba(7,7,7,.54),
+      transparent 50%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(7,7,7,.14),
+      transparent 30%,
+      transparent 70%,
+      rgba(7,7,7,.14)
+    );
+
+  transition:background .7s ease;
+}
+
+
+/* TEXTO */
+
+.jj-copy{
+  position:absolute;
+  z-index:5;
+  left:20px;
+  right:20px;
+  bottom:42px;
+}
+
+
+/* LOVE */
+
+.jj-love{
+  display:block;
+  margin:0 0 -1px 5px;
+
+  color:var(--purple2) !important;
+
+  font-family:"Rock Salt", cursive;
+  font-size:14px;
+  font-weight:400;
+  line-height:1;
+
+  letter-spacing:4px;
+
+  transform:
+    rotate(-4deg)
+    translateX(2px);
+
+  transition:
+    transform .6s ease,
+    letter-spacing .6s ease;
+}
+
+
+/* PSYCHOSIS */
+
+.jj-psy{
+  position:relative;
+  display:inline-block;
+
+  color:var(--white) !important;
+
+  font-family: "Metal Mania";
+  font-size:40px;
+  font-weight:400;
+  line-height:.9;
+
+  letter-spacing:2px;
+  white-space:nowrap;
+
+  transform:
+    rotate(-1deg)
+    skewX(-2deg);
+
+  transition:
+    transform .6s ease,
+    letter-spacing .6s ease;
+}
+
+.jj-psy:after{
+  content:attr(data-text);
+
+  position:absolute;
+  inset:0;
+
+  z-index:-1;
+
+  color:var(--purple);
+
+  transform:
+    translate(3px,2px)
+    skewX(3deg);
+
+  opacity:.55;
+
+  transition:
+    transform .6s ease,
+    opacity .6s ease;
+}
+
+
+/* frase */
+
+.jj-quote{
+  display:block;
+  margin-top:10px;
+
+  color:rgba(238,234,229,.62) !important;
+
+  font-family:"IBM Plex Mono", monospace;
+  font-size:7px;
+  text-transform: uppercase;
+  font-weight:500;
+  line-height:1.4;
+
+  letter-spacing:1px;
+
+  transition:
+    color .6s ease,
+    letter-spacing .6s ease;
+}
+
+.jj-side{
+  position:absolute;
+  z-index:5;
+
+  right:10px;
+  top:50%;
+
+  writing-mode:vertical-rl;
+
+  transform:
+    translateY(-50%)
+    rotate(180deg);
+
+  color:rgba(238,234,229,.42);
+
+  font-family:"IBM Plex Mono", monospace;
+  font-size:8px;
+  font-weight:600;
+
+  letter-spacing:1px;
+
+  transition:
+    color .6s ease,
+    letter-spacing .6s ease;
+}
+
+
+/* PARTE INFERIOR */
+
+.jj-bottom{
+  position:absolute;
+  z-index:5;
+
+  left:20px;
+  right:20px;
+  bottom:18px;
+
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  color:rgba(238,234,229,.42);
+
+  font-family:"IBM Plex Mono", monospace;
+  font-size:6px;
+  font-weight:500;
+
+  letter-spacing:3px;
+}
+
+.jj-bottom span{
+  color:inherit !important;
+}
+
+.jj-bottom i{
+  flex:1;
+  height:1px;
+
+  background:rgba(91,63,115,.5);
+
+  transition:background .6s ease;
+}
+
+
+/* HOVERS */
+
+.jude-janus:hover .jj-left{
+  transform:
+    translateX(-84%)
+    skewY(-2deg);
+}
+
+.jude-janus:hover .jj-right{
+  transform:
+    translateX(84%)
+    skewY(2deg);
+}
+
+
+/* GIF */
+
+.jude-janus:hover .jj-gif{
+  transform:scale(1);
+
+  filter:
+    brightness(.94)
+    contrast(1.07)
+    saturate(.96);
+}
+
+.jude-janus:hover .jj-rift{
+  animation:
+    jj-rift-open
+    .7s
+    ease
+    forwards;
+}
+
+@keyframes jj-rift-open{
+
+  0%{
+    width:2px;
+    opacity:1;
+  }
+
+  45%{
+    width:40px;
+    opacity:.8;
+  }
+
+  75%{
+    width:100%;
+    opacity:.25;
+  }
+
+  100%{
+    width:110%;
+    opacity:0;
+  }
+}
+
+
+/* tono limpio sobre el gif */
+
+.jude-janus:hover .jj-tone{
+  background:
+    linear-gradient(
+      0deg,
+      rgba(7,7,7,.58),
+      transparent 55%
+    );
+}
+
+
+/* LOVE */
+
+.jude-janus:hover .jj-love{
+  letter-spacing:6px;
+
+  transform:
+    translateX(8px)
+    translateY(-2px)
+    rotate(2deg);
+}
+
+
+/* PSYCHOSIS */
+
+.jude-janus:hover .jj-psy{
+  letter-spacing:3px;
+
+  transform:
+    translateX(-3px)
+    rotate(1deg)
+    skewX(2deg);
+}
+
+.jude-janus:hover .jj-psy:after{
+  opacity:.8;
+
+  transform:
+    translate(-4px,3px)
+    skewX(-4deg);
+}
+
+
+.jude-janus:hover .jj-quote{
+  color:rgba(238,234,229,.84) !important;
+  letter-spacing:2px;
+}
+
+
+.jude-janus:hover .jj-side{
+  color:var(--purple2);
+  letter-spacing:2px;
+}
+
+
+.jude-janus:hover .jj-bottom i{
+  background:var(--purple2);
+}
+
+
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion:reduce){
+
+  .jude-janus *,
+  .jude-janus *:before,
+  .jude-janus *:after{
+    animation:none !important;
+    transition:none !important;
+  }
+
+}
