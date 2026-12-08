@@ -1,5 +1,69 @@
 @import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@500&family=Cinzel:wght@700&family=Cormorant+Garamond:wght@500&display=swap");
 
+.sloane-mori {
+  --ivory: #ede6dc;
+  --gold: #dfad3d;
+  position: relative;
+  width: 330px;
+  height: 300px;
+  margin: auto;
+  overflow: hidden;
+  background: #050505;
+  color: var(--ivory);
+}
+
+.sloane-mori > .sm-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: brightness(.76) contrast(1.05) saturate(.72);
+  transition: filter .35s;
+}
+
+.sm-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 52%, rgba(5,5,5,.02), rgba(5,5,5,.1) 47%, rgba(5,5,5,.5)),
+    linear-gradient(0deg, rgba(5,5,5,.43), transparent 52%);
+}
+
+.sm-frame {
+  position: absolute;
+  inset: 11px;
+  z-index: 5;
+  border: 1px solid rgba(237,230,220,.12);
+  pointer-events: none;
+  transition: inset .5s, border-color .5s;
+}
+
+.sm-meta {
+  position: absolute;
+  top: 124px;
+  left: 0;
+  right: 0;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  font: 500 8px "Cormorant Garamond", serif;
+  letter-spacing: 3.2px;
+  color: rgba(237,230,220,.74);
+}
+
+.sm-meta > span, .fx-focus > span {
+  color: inherit !important;
   background: none !important;
   text-shadow: none !important;
   font-style: normal !important;
